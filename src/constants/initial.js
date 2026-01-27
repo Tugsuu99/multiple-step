@@ -1,11 +1,11 @@
 export const initialValues = {
+  firstName: "",
+  lastName: "",
   username: "",
-  lastname: "",
-  firstname: "",
   email: "",
-  phone: "",
-  profile: "",
-  birthday: "",
+  phoneNumber: "",
   password: "",
-  confirmpassword: "",
+  confirmPassword: "",
+  birthday: "",
+  profile: "",
 };

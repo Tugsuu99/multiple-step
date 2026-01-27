@@ -1,100 +1,115 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Header } from "@/components/layer/Header";
-import { Privateinfo } from "@/components/steps/Privateinfo";
-import { Label } from "@/components/ui/Label";
-import { Contactinfo } from "@/components/steps/ContactInfo";
 import { initialValues } from "@/constants/initial";
-import { ProfileImage } from "@/components/steps/ProfileImage";
-import { Success } from "@/components/steps/Success";
-import { validateStepOne } from "@/utils/validator";
+import {
+  validateStepOne,
+  validateStepTwo,
+  validateStepThree,
+} from "@/utils/validators";
+import { saveFormValues, retrieveFormValues } from "@/utils/localStorage";
 
-const Container = [Privateinfo, Contactinfo, ProfileImage, Success];
+import { PrivateInfo } from "@/components/steps/Index";
+import { ContactInfo } from "@/components/steps/ContactInfo";
+import { ProfileImage } from "@/components/steps/Index";
+import { Success } from "@/components/steps/Index";
 
-const Home = ({}) => {
+const Home = () => {
   const [step, setStep] = useState(0);
+
   const [formValues, setFormValues] = useState(initialValues);
-  const [formErrors, setFormErrors] = useState();
+  const [formErrors, setFormErrors] = useState(initialValues);
 
-  const StepComponent = Container[step];
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormValues((previous) => ({ ...previous, [name]: value }));
+  const max = 4;
+  const handleClick = () => {
+    if (step < max) {
+      setStep(step + 1);
+    }
   };
 
-  const nextStep = () => {
-    if (step < Container.length - 1) setStep(step + 1);
-  };
+  const validators = [validateStepOne, validateStepTwo, validateStepThree];
 
-  const prevStep = () => {
-    if (step > 0) setStep(step - 1);
-  };
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = () => {
-    const { errors, isValid } = validateStepOne(formValues);
+  const handleNextOrSubmit = () => {
+    //  saveFormValues(formValues, step);
+
+    setIsSubmitted(true);
+
+    const { errors, isValid } = validators[step](formValues);
     setFormErrors(errors);
 
-    // let result;
+    if (!isValid) return;
 
-    // if (step === 0) result = validateStepOne(formValues);
+    saveFormValues(formValues, step);
 
-    if (isValid) nextStep();
+    if (step === max - 1) {
+      console.log("SUBMIT DATA:", formValues);
+    } else {
+      handleClick();
+    }
   };
-  // console.log(formErrors);
-  // export const index = () => {
+
+  useEffect(() => {
+    const valueFromLocalStorage = retrieveFormValues();
+
+    if (valueFromLocalStorage) {
+      setFormValues(valueFromLocalStorage);
+      setStep(valueFromLocalStorage.step);
+    }
+  }, []);
+
+  const handlePrevious = () => {
+    setStep(step - 1);
+  };
+
+  const handleChange = (event) => {
+    const { value, name } = event.target;
+
+    setFormValues((previous) => ({ ...previous, [name]: value }));
+    setFormErrors((previous) => ({ ...previous, [name]: "" }));
+  };
+  const Container = [PrivateInfo, ContactInfo, ProfileImage, Success][step];
+  console.log(formValues);
   return (
-    <div className="bg-[#F4F4F4] w-full h-[100vh] flex justify-center items-center">
+    <div className="w-full h-screen flex justify-center items-center bg-gray-200 text-black">
       <AnimatePresence mode="wait">
-        {/* <motion.div
+        <motion.div
           key={step}
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -50 }}
           transition={{ duration: 0.3 }}
-        > */}
-        <motion.div
-          key={step}
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0, height: step === 3 ? 300 : 655 }} // success vs normal
-          transition={{ duration: 0.35, ease: "easeInOut" }}
-          exit={{ opacity: 0, x: -50 }}
-          className="bg-white w-120 p-8 flex flex-col justify-between overflow-hidden"
         >
-          {/* <div className="bg-[#FFFFFF] w-120 h-[655px] p-8 flex flex-col gap-15 justify-between "> */}
-          <div className="flex gap-7 flex-col">
-            {step < 3 && <Header />}
-            <StepComponent
-              formValues={formValues}
+          <div className="w-[480px] h-auto p-8 bg-[#FFFFFF] rounded-lg flex flex-col justify-between ">
+            <Container
               handleChange={handleChange}
+              formValues={formValues}
               formErrors={formErrors}
               setFormErrors={setFormErrors}
+              handleClick={handleClick}
             />
-          </div>
-          {step < 3 && (
-            <div className="flex flex-row gap-2">
-              {step > 0 && (
+            <div className={`flex gap-2 ${step === 0 ? "mt-31" : "mt-10"}`}>
+              {step > 0 && step < 3 && (
                 <button
-                  onClick={prevStep}
-                  disabled={step === 0}
-                  className="w-32 h-11 gap-2 bg-[white] text-black border rounded-md"
+                  className="justify-center items-center rounded-md flex border w-[128px] border-[#CBD5E1]"
+                  onClick={handlePrevious}
                 >
                   Back
                 </button>
               )}
-              <button
-                onClick={() => {
-                  handleSubmit(), nextStep();
-                }}
-                type="button"
-                className="w-104 h-11 gap-2 bg-[#121316] text-white rounded-md"
-                // onClick={handleSubmit}
-              >
-                Continue
-              </button>
+              {step < 3 && (
+                <button
+                  className="bg-black h-[44px] w-[416px] flex flex-row items-center justify-center gap-3  font-medium rounded-md text-white"
+                  onClick={handleNextOrSubmit}
+                >
+                  {step === max - 1
+                    ? "Submit"
+                    : `Continue ${step + 1} / ${max}`}
+                  <img src="Vector (1).png" alt="" />
+                </button>
+              )}
             </div>
-          )}
-          {/* </div> */}
+          </div>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -102,113 +117,3 @@ const Home = ({}) => {
 };
 
 export default Home;
-// "use client";
-
-// import { useState } from "react";
-// import { AnimatePresence, motion } from "framer-motion";
-// import { Header } from "@/components/layer/Header";
-// import { Privateinfo } from "@/components/steps/Privateinfo";
-// import { Contactinfo } from "@/components/steps/ContactInfo";
-// import { ProfileImage } from "@/components/steps/ProfileImage";
-// import { Success } from "@/components/steps/Success";
-// import { initialValues } from "@/constants/initial";
-// import {
-//   validateStepOne,
-//   validateStepTwo,
-//   validateStepThree,
-// } from "@/utils/validator";
-
-// const Container = [Privateinfo, Contactinfo, ProfileImage, Success];
-
-// export default function Home() {
-//   const [step, setStep] = useState(0);
-//   const [formValues, setFormValues] = useState(initialValues);
-//   const [formErrors, setFormErrors] = useState({});
-
-//   const StepComponent = Container[step];
-
-//   const handleChange = (e) => {
-//     const { name, value, files } = e.target;
-
-//     setFormValues((prev) => ({
-//       ...prev,
-//       [name]: files ? files[0] : value,
-//     }));
-
-//     setFormErrors((prev) => ({
-//       ...prev,
-//       [name]: "",
-//     }));
-//   };
-
-//   const validateCurrentStep = () => {
-//     if (step === 0) return validateStepOne(formValues);
-//     if (step === 1) return validateStepTwo(formValues);
-//     if (step === 2) return validateStepThree(formValues);
-//     return { isValid: true, errors: {} };
-//   };
-
-//   const handleContinue = () => {
-//     const { errors, isValid } = validateCurrentStep();
-//     setFormErrors(errors);
-
-//     if (!isValid) return;
-
-//     if (step < Container.length - 1) {
-//       setStep(step + 1);
-//     }
-//   };
-
-//   const handleBack = () => {
-//     if (step > 0) setStep(step - 1);
-//   };
-
-//   return (
-//     <div className="bg-[#F4F4F4] w-full h-screen flex items-center justify-center">
-//       <AnimatePresence mode="wait">
-//         <motion.div
-//           key={step}
-//           initial={{ opacity: 0, x: 50 }}
-//           animate={{
-//             opacity: 1,
-//             x: 0,
-//             height: step === 3 ? 300 : 655,
-//           }}
-//           exit={{ opacity: 0, x: -50 }}
-//           transition={{ duration: 0.35 }}
-//           className="bg-white w-120 p-8 flex flex-col justify-between overflow-hidden"
-//         >
-//           <div className="flex flex-col gap-6">
-//             {step < 3 && <Header />}
-
-//             <StepComponent
-//               formValues={formValues}
-//               handleChange={handleChange}
-//               formErrors={formErrors}
-//             />
-//           </div>
-
-//           {step < 3 && (
-//             <div className="flex gap-3">
-//               {step > 0 && (
-//                 <button
-//                   onClick={handleBack}
-//                   className="w-32 h-11 border rounded-md"
-//                 >
-//                   Back
-//                 </button>
-//               )}
-
-//               <button
-//                 onClick={handleContinue}
-//                 className="flex-1 h-11 bg-[#121316] text-white rounded-md"
-//               >
-//                 Continue
-//               </button>
-//             </div>
-//           )}
-//         </motion.div>
-//       </AnimatePresence>
-//     </div>
-//   );
-// }

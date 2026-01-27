@@ -1,15 +1,20 @@
 import React from "react";
+import { useEffect } from "react";
+import { deleteFormValues } from "@/utils/localStorage";
 
 export const Success = () => {
+  useEffect(() => {
+    deleteFormValues();
+  }, []);
   return (
-    <div className="w-120 h-[193px] flex flex-col gap-7 bg-white p-8 ">
-      <img className="w-15 h-15" src="logo.png" alt="" />
-      <div className="text-[26px] font-semibold w-104 h-7.75 text-[#202124]">
+    <div className="w-[416px] h-[129px] flex flex-col gap-4">
+      <img className="w-[60px] h-[60px]" src="logo.png" alt="" />
+      <p className="w-[416px] h-[31px] font-semibold text-[26px] text-[#202124]">
         You're All Set 🔥
-      </div>
-      <div className="text-[#8E8E8E] w-104 h- 5.5 text-[18px]  font-normal">
+      </p>
+      <p className="w-[416px] h-[22px] font-normal text-[18px] text-[#8E8E8E]">
         We have received your submission. Thank you!
-      </div>
+      </p>
     </div>
   );
 };
