@@ -1,4 +1,4 @@
-import { Privateinfo } from "@/components/steps/PrivateInfo";
+import { PrivateInfo } from "@/components/steps/PrivateInfo";
 import { ContactInfo } from "@/components/steps/ContactInfo";
 import { ProfileImage } from "@/components/steps/ProfileImage";
 import { Success } from "@/components/steps/Success";
@@ -67,7 +67,7 @@ const Home = () => {
     setFormValues((previous) => ({ ...previous, [name]: value }));
     setFormErrors((previous) => ({ ...previous, [name]: "" }));
   };
-  const Container = [Privateinfo, ContactInfo, ProfileImage, Success][step];
+  const Container = [PrivateInfo, ContactInfo, ProfileImage, Success][step];
 
   return (
     <div className="w-full h-screen flex justify-center items-center bg-gray-200 text-black">

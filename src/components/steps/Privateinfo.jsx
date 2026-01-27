@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Input } from "../ui/Input";
 import { Header } from "../layer/Header";
 
-export const Privateinfo = ({
+export const PrivateInfo = ({
   handleChange,
   formValues,
   formErrors,
