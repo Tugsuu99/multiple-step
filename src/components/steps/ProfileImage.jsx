@@ -1,10 +1,8 @@
 import React from "react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Input } from "../ui/Input";
-import { Header } from "@/components/layer/Header";
-import { validateStepThree } from "@/utils/validators";
-import { saveFormValues, retrieveFormValues } from "@/utils/localStorage";
+import { Header } from "../layer/Header";
 
 export const ProfileImage = ({
   handleChange,

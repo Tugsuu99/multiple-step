@@ -1,7 +1,7 @@
-// import { PrivateInfo } from "../components/steps/PrivateInfo";
-// import { ContactInfo } from "../components/steps/ContactInfo";
-// import { ProfileImage } from "../components/steps/ProfileImage";
-// import { Success } from "../components/steps/Success";
+import { PrivateInfo } from "../components/steps/PrivateInfo";
+import { ContactInfo } from "../components/steps/ContactInfo";
+import { ProfileImage } from "../components/steps/ProfileImage";
+import { Success } from "../components/steps/Success";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { initialValues } from "@/constants/initial";

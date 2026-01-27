@@ -1,10 +1,7 @@
 import React from "react";
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Input } from "../ui/Input";
-import { Header } from "@/components/layer/Header";
-import { validateStepTwo } from "@/utils/validators";
-import { saveFormValues, retrieveFormValues } from "@/utils/localStorage";
+import { Header } from "../layer/Header";
 
 export const ContactInfo = ({
   handleChange,
