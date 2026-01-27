@@ -13,26 +13,6 @@ export const ContactInfo = ({
   setFormErrors,
   handleClick,
 }) => {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = () => {
-    saveFormValues(formValues, step);
-
-    setIsSubmitted(true);
-
-    const { errors, isValid } = validateStepTwo(formValues);
-    setFormErrors(errors);
-
-    if (isValid) {
-      handleClick();
-    }
-  };
-
-  useEffect(() => {
-    const valueFromLocalStorage = retrieveFormValues();
-    console.log(valueFromLocalStorage);
-  }, []);
-
   return (
     <motion.div
       initial="enter"

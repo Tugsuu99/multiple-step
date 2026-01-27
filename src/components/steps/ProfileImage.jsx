@@ -19,19 +19,6 @@ export const ProfileImage = ({
   const [isDragging, setIsDragging] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = () => {
-    saveFormValues(formValues, step);
-
-    setIsSubmitted(true);
-
-    const { errors, isValid } = validateStepThree(formValues);
-    setFormErrors(errors);
-
-    if (isValid) {
-      handleClick();
-    }
-  };
-
   const handleClicks = () => {
     inputRef.current?.click();
   };
@@ -71,11 +58,6 @@ export const ProfileImage = ({
     setIsDragging(false);
     handleFiles(event.dataTransfer.files);
   };
-
-  useEffect(() => {
-    const valueFromLocalStorage = retrieveFormValues();
-    console.log(valueFromLocalStorage);
-  }, []);
 
   return (
     <motion.div

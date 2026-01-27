@@ -13,26 +13,6 @@ export const PrivateInfo = ({
   handleClick,
   setFormErrors,
 }) => {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const handleSubmit = () => {
-    saveFormValues(formValues, step);
-
-    setIsSubmitted(true);
-
-    const { errors, isValid } = validateStepOne(formValues);
-    setFormErrors(errors);
-
-    if (isValid) {
-      handleClick();
-    }
-  };
-
-  useEffect(() => {
-    const valueFromLocalStorage = retrieveFormValues();
-    console.log(valueFromLocalStorage);
-  }, []);
-
   return (
     <motion.div
       initial="enter"

@@ -68,7 +68,7 @@ const Home = () => {
     setFormErrors((previous) => ({ ...previous, [name]: "" }));
   };
   const Container = [PrivateInfo, ContactInfo, ProfileImage, Success][step];
-  console.log(formValues);
+
   return (
     <div className="w-full h-screen flex justify-center items-center bg-gray-200 text-black">
       <AnimatePresence mode="wait">
