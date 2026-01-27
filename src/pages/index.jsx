@@ -1,7 +1,7 @@
-import { PrivateInfo } from "../components/steps/PrivateInfo";
-import { ContactInfo } from "../components/steps/ContactInfo";
-import { ProfileImage } from "../components/steps/ProfileImage";
-import { Success } from "../components/steps/Success";
+import { PrivateInfo } from "@/components/steps/PrivateInfo";
+import { ContactInfo } from "@/components/steps/ContactInfo";
+import { ProfileImage } from "@/components/steps/ProfileImage";
+import { Success } from "@/components/steps/Success";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { initialValues } from "@/constants/initial";
@@ -67,7 +67,7 @@ const Home = () => {
     setFormValues((previous) => ({ ...previous, [name]: value }));
     setFormErrors((previous) => ({ ...previous, [name]: "" }));
   };
-  // const Container = [PrivateInfo, ContactInfo, ProfileImage, Success][step];
+  const Container = [PrivateInfo, ContactInfo, ProfileImage, Success][step];
 
   return (
     <div className="w-full h-screen flex justify-center items-center bg-gray-200 text-black">
@@ -80,13 +80,13 @@ const Home = () => {
           transition={{ duration: 0.3 }}
         >
           <div className="w-[480px] h-auto p-8 bg-[#FFFFFF] rounded-lg flex flex-col justify-between ">
-            {/* <Container
+            <Container
               handleChange={handleChange}
               formValues={formValues}
               formErrors={formErrors}
               setFormErrors={setFormErrors}
               handleClick={handleClick}
-            /> */}
+            />
             <div className={`flex gap-2 ${step === 0 ? "mt-31" : "mt-10"}`}>
               {step > 0 && step < 3 && (
                 <button
