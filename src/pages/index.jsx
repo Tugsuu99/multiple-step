@@ -8,10 +8,12 @@ import {
 } from "@/utils/validators";
 import { saveFormValues, retrieveFormValues } from "@/utils/localStorage";
 
-import { PrivateInfo } from "@/components/steps/Index";
-import { ContactInfo } from "@/components/steps/ContactInfo";
-import { ProfileImage } from "@/components/steps/Index";
-import { Success } from "@/components/steps/Index";
+import {
+  PrivateInfo,
+  ContactInfo,
+  ProfileImage,
+  Success,
+} from "@/components/steps";
 
 const Home = () => {
   const [step, setStep] = useState(0);
